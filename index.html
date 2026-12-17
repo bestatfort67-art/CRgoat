@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e1b">
+<meta name="description" content="CRgoat — games, search, video links and a mini website creator.">
+<title>CRgoat — Play, Search, Create</title>
+<style>
+:root{--bg:#090e1b;--panel:#121c30;--panel2:#192740;--line:#2a3a55;--text:#f3f6ff;--muted:#9cacc5;--green:#5be0b0;--blue:#7eabff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#1b3455 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:#090e1bee;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;letter-spacing:-.6px}.logo{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--green),#328eaa);color:#06140f;font-size:20px}nav{display:flex;gap:6px;flex-wrap:wrap}nav a{padding:8px 12px;border-radius:999px;color:var(--muted);font-size:13px;font-weight:700}nav a:hover{background:var(--panel2);color:white}
+.hero{padding:56px 0 30px;display:grid;grid-template-columns:1.15fr .85fr;gap:25px;align-items:center}.eyebrow{color:var(--green);font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase}h1{font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-3px;margin:12px 0}.grad{background:linear-gradient(90deg,#fff,var(--green));background-clip:text;color:transparent}.lead{color:var(--muted);font-size:17px;max-width:610px}.hero-card{border:1px solid #2a4560;border-radius:24px;padding:23px;background:linear-gradient(145deg,#1a3046,#111a2b 75%);box-shadow:0 20px 70px #0005}.hero-card .emoji{font-size:44px}.hero-card h3{margin:7px 0}.hero-card p{color:var(--muted);margin:0 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:11px 16px;font-weight:800;background:var(--green);color:#06150f}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.alt{background:#21324d;color:white;border:1px solid #344967}.searchbar{display:flex;gap:8px;background:#0c1525;border:1px solid var(--line);padding:7px;border-radius:14px;margin-top:22px}.searchbar input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:9px}
+section{padding:27px 0 38px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:17px}.section-head h2{margin:4px 0;font-size:25px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.game{background:linear-gradient(160deg,#17243a,#101827);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s}.game:hover{transform:translateY(-3px);border-color:#52708e}.art{height:125px;display:grid;place-items:center;font-size:52px;background:radial-gradient(circle at 50% 40%,#314a63,#17243a 70%)}.game-body{padding:14px}.game h3{margin:0 0 4px;font-size:16px}.game p{color:var(--muted);font-size:12px;min-height:36px;margin:0 0 12px}.game .btn{width:100%;padding:9px;font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{width:100%;background:#0a1323;border:1px solid var(--line);border-radius:11px;color:white;padding:12px;outline:none}.field:focus{border-color:var(--green)}label{display:block;font-size:13px;font-weight:750;margin:12px 0 6px}.video-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.video-link{flex:1;min-width:180px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#0c1628}.video-link strong{display:block;margin-bottom:3px}.video-link span{font-size:12px;color:var(--muted)}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#080f1d;border:1px solid var(--line);border-radius:12px;padding:14px;color:#dce8ff;font:12px/1.5 ui-monospace,monospace;min-height:95px;margin-top:12px}
+.note{color:var(--muted);font-size:12px;margin-top:10px}footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:38px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.nav{height:auto;min-height:66px;align-items:flex-start;padding-top:13px;padding-bottom:12px;flex-direction:column}nav{width:100%}}
+@media(max-width:430px){.wrap{padding:0 15px}.grid{gap:9px}.art{height:100px}.game-body{padding:11px}h1{letter-spacing:-2px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><span class="logo">C</span> CRgoat</a>
+  <nav aria-label="Main navigation"><a href="#games">Games</a><a href="#search">Search</a><a href="#videos">Videos</a><a href="#creator">Site creator</a></nav>
+</div></header>
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Your gaming corner</div>
+      <h1>Play more.<br><span class="grad">Explore everything.</span></h1>
+      <p class="lead">A simple hub for game links, web search, videos, and creating a tiny webpage of your own.</p>
+      <form class="searchbar" id="quickSearch"><input id="quickQuery" aria-label="Search the web" placeholder="Search the web…"><button class="btn">Search ↗</button></form>
+    </div>
+    <div class="hero-card"><div class="emoji">🎮</div><h3>Welcome to CRgoat</h3><p>Pick a game, look something up, or build a mini page. Works on phones, tablets, and computers.</p><a class="btn alt" href="#games">Explore games ↓</a></div>
+  </div>
+
+  <section id="games">
+    <div class="section-head"><div><div class="eyebrow">Game collection</div><h2>Choose your game</h2><div class="sub">Select a game to open its available web or official page.</div></div></div>
+    <div class="grid">
+      <article class="game"><div class="art">🏈</div><div class="game-body"><h3>Retro Bowl</h3><p>Pixel-style American football management and gameplay.</p><a class="btn" target="_blank" rel="noopener" href="https://www.newstargames.com/retro-bowl">Open game ↗</a></div></article>
+      <article class="game"><div class="art">🔵</div><div class="game-body"><h3>Slope</h3><p>Fast-paced rolling-ball arcade challenge.</p><a class="btn" target="_blank" rel="noopener" href="https://www.y8.com/games/slope">Find game ↗</a></div></article>
+      <article class="game"><div class="art">🚇</div><div class="game-body"><h3>Subway Surfers</h3><p>Endless-runner game from the Subway Surfers team.</p><a class="btn" target="_blank" rel="noopener" href="https://subwaysurfers.com/">Official site ↗</a></div></article>
+      <article class="game"><div class="art">🧱</div><div class="game-body"><h3>Minecraft</h3><p>Build, explore, and create in a block-based world.</p><a class="btn" target="_blank" rel="noopener" href="https://www.minecraft.net/">Official site ↗</a></div></article>
+    </div>
+    <p class="note">Game availability depends on the site, device, and network rules. CRgoat does not host or disguise third-party games.</p>
+  </section>
+
+  <section id="search">
+    <div class="section-head"><div><div class="eyebrow">Search engine</div><h2>Look it up</h2><div class="sub">Search the open web with your chosen search provider.</div></div></div>
+    <div class="panel">
+      <form class="searchbar" id="webSearch" style="margin:0"><input class="field" id="webQuery" placeholder="What do you want to search?" aria-label="Search query"><select class="field" id="engine" style="max-width:145px"><option value="google">Google</option><option value="bing">Bing</option><option value="duck">DuckDuckGo</option></select><button class="btn">Search ↗</button></form>
+      <p class="note">Search results and access to sites are controlled by the search provider and your network administrator.</p>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="section-head"><div><div class="eyebrow">Video links</div><h2>Watch and discover</h2><div class="sub">Open the official platforms or search for a topic.</div></div></div>
+    <div class="video-links">
+      <a class="video-link" href="https://www.youtube.com/" target="_blank" rel="noopener"><strong>▶ YouTube</strong><span>Open YouTube</span></a>
+      <a class="video-link" href="https://www.tiktok.com/" target="_blank" rel="noopener"><strong>♪ TikTok</strong><span>Open TikTok</span></a>
+      <a class="video-link" href="https://www.youtube.com/results?search_query=gaming" target="_blank" rel="noopener"><strong>🎮 Gaming videos</strong><span>Search gaming videos on YouTube</span></a>
+    </div>
+  </section>
+
+  <section id="creator">
+    <div class="section-head"><div><div class="eyebrow">Website generator</div><h2>Create a mini website</h2><div class="sub">Enter a title and message to generate a simple HTML page you can save.</div></div></div>
+    <div class="panel">
+      <div class="two">
+        <div><label for="siteTitle">Website title</label><input class="field" id="siteTitle" maxlength="60" placeholder="My cool website" value="My cool website"></div>
+        <div><label for="siteColor">Accent color</label><select class="field" id="siteColor"><option value="#55e0ae">Neon green</option><option value="#7eabff">Electric blue</option><option value="#c18bff">Purple</option><option value="#ffb86b">Orange</option></select></div>
+      </div>
+      <label for="siteMessage">Your message</label><textarea class="field" id="siteMessage" rows="4" maxlength="1000" placeholder="Write something about your page...">Welcome to my website!</textarea>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="makeSite">Generate website</button><button class="btn alt" id="downloadSite" disabled>Download HTML</button></div>
+      <div class="output" id="preview" aria-live="polite">Your generated page preview will appear here.</div>
+      <p class="note">This creates a downloadable HTML file. To publish it publicly, upload the file to a hosting service such as GitHub Pages or Netlify, following their rules.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> CRgoat · Built for responsive browsing. Respect your school or network's acceptable-use rules.</div></footer>
+<script>
+const goSearch=(q,engine)=>{if(!q.trim())return;const urls={google:'https://www.google.com/search?q=',bing:'https://www.bing.com/search?q=',duck:'https://duckduckgo.com/?q='};window.open(urls[engine]+encodeURIComponent(q.trim()),'_blank','noopener')};
+document.getElementById('quickSearch').addEventListener('submit',e=>{e.preventDefault();goSearch(document.getElementById('quickQuery').value,'google')});
+document.getElementById('webSearch').addEventListener('submit',e=>{e.preventDefault();goSearch(document.getElementById('webQuery').value,document.getElementById('engine').value)});
+let generated='';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('makeSite').addEventListener('click',()=>{
+ const title=document.getElementById('siteTitle').value.trim()||'My website';
+ const msg=document.getElementById('siteMessage').value;
+ const color=document.getElementById('siteColor').value;
+ generated='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1020;color:#f5f7ff;font:17px system-ui;padding:24px}.card{max-width:650px;padding:35px;border:1px solid #30415d;border-radius:22px;background:#141f34}h1{color:'+color+'}</style><main class="card"><h1>'+esc(title)+'</h1><p>'+esc(msg).replace(/\n/g,'<br>')+'</p></main></html>';
+ document.getElementById('preview').textContent='Generated: '+title+'\n\n'+msg+'\n\nYour HTML is ready to download.';
+ document.getElementById('downloadSite').disabled=false;
+});
+document.getElementById('downloadSite').addEventListener('click',()=>{
+ if(!generated)return;const blob=new Blob([generated],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-website.html';a.click();URL.revokeObjectURL(url);
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
